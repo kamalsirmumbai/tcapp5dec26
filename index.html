@@ -1,0 +1,88 @@
+<html>
+	<head>
+		<title> Temperature Converter App </title>
+		<link rel="stylesheet"	href="mystyle.css" ></link>
+	</head>
+	<body>	
+		<div class="nav">
+			<a href="index.html"> Home </a>
+			<a href="about.html"> About Us </a>
+		</div>
+		<h1> Temperature Converter </h1>
+		<div class="fc">
+		<form onsubmit="convert()">
+			<label for="temp"> Temperature </label>
+			<br/>
+			<input type="number"
+				step="0.01"
+				id="temp"
+				placeholder="Enter Temperature"
+			/>
+			<br/><br/>
+			<label> Select One </label>
+			<br/>
+			<input type="radio"
+				name="choice"
+				id="c2f"
+				checked=true
+			/>C2F
+			<input type="radio"
+				name="choice"
+				id="f2c"
+			/>F2C
+			<br/><br/>
+			<input type="submit"
+				value="Convert"
+			/>
+		</form>
+			</div>
+		<h2 id="msg"></h2>
+
+		<script>
+			function convert()
+			{
+				event.preventDefault();
+
+				let temp = document.getElementById("temp");
+				let c2f = document.getElementById("c2f");
+				let f2c = document.getElementById("f2c");
+				let msg = document.getElementById("msg");
+
+				if (temp.value === "")
+				{
+					alert("pls enter temp");
+					msg.textContent = "";
+					temp.focus();
+					return;
+				}
+
+				let t = parseFloat(temp.value);
+				let res = 0.0;
+				let ans = "";
+
+				if (c2f.checked)
+				{
+					res = (t * 1.8) + 32;
+					ans = t + " cel = " + res + " fah";
+				}
+				else if (f2c.checked)
+				{
+					res = (t - 32) / 1.8;
+					ans = t + " fah = " + res + " cel";
+				}
+				msg.textContent = ans;
+			}		
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
